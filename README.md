@@ -55,15 +55,24 @@ Here are the first 5 rows of the `t1_regions` DataFrame and the `leagues` DataFr
 
 **`t1_regions`**
 
-| datacompleteness   | league   | side   | position   |   ckpm |    cdpm |   ckpm_cdpm |   gamelength | ban1   | ban2     | ban3    | ban4    | ban5     |   result |   firstblood |   golddiffat20 |   xpdiffat20 |   firstdragon |   firstherald |   void_grubs |   firstbaron |   firsttower |   firstmidtower |
-|:-------------------|:---------|:-------|:-----------|-------:|--------:|------------:|-------------:|:-------|:---------|:--------|:--------|:---------|---------:|-------------:|---------------:|-------------:|--------------:|--------------:|-------------:|-------------:|-------------:|----------------:|
-| complete           | LEC      | Blue   | team       | 0.8233 | 3483.6  |     2868.05 |         1749 | Draven | Bel'Veth | LeBlanc | Jax     | Poppy    |        0 |            1 |           2416 |         -152 |             0 |             0 |            6 |            0 |            1 |               1 |
-| complete           | LEC      | Blue   | team       | 0.5769 | 3663.87 |     2113.68 |         2080 | Jax    | Nocturne | Kalista | Jayce   | Renekton |        0 |            0 |           -786 |         -444 |             1 |             0 |            5 |            0 |            1 |               0 |
-| complete           | LEC      | Blue   | team       | 0.7342 | 5096.3  |     3741.71 |         2370 | Varus  | Poppy    | Ashe    | Vi      | Aatrox   |        0 |            0 |            179 |          667 |             1 |             0 |            3 |            1 |            1 |               1 |
-| complete           | LEC      | Blue   | team       | 1.2831 | 5616.11 |     7206.03 |         1964 | Ashe   | Lucian   | Poppy   | K'Sante | Renekton |        0 |            0 |            698 |         1840 |             0 |             0 |            6 |            0 |            1 |               1 |
-| complete           | LEC      | Blue   | team       | 0.6518 | 3096.39 |     2018.23 |         1657 | Neeko  | Tristana | Milio   | Poppy   | Jax      |        1 |            1 |           9757 |         5118 |             1 |             1 |            3 |            1 |            1 |               1 |
+| datacompleteness   | league   | side   | position   |   ckpm |    cdpm |   ckpm_cdpm |   gamelength | ban1   | ban2     | ban3    | ban4    | ban5     |
+|:-------------------|:---------|:-------|:-----------|-------:|--------:|------------:|-------------:|:-------|:---------|:--------|:--------|:---------|
+| complete           | LEC      | Blue   | team       | 0.8233 | 3483.6  |     2868.05 |         1749 | Draven | Bel'Veth | LeBlanc | Jax     | Poppy    |
+| complete           | LEC      | Blue   | team       | 0.5769 | 3663.87 |     2113.68 |         2080 | Jax    | Nocturne | Kalista | Jayce   | Renekton |
+| complete           | LEC      | Blue   | team       | 0.7342 | 5096.3  |     3741.71 |         2370 | Varus  | Poppy    | Ashe    | Vi      | Aatrox   |
+| complete           | LEC      | Blue   | team       | 1.2831 | 5616.11 |     7206.03 |         1964 | Ashe   | Lucian   | Poppy   | K'Sante | Renekton |
+| complete           | LEC      | Blue   | team       | 0.6518 | 3096.39 |     2018.23 |         1657 | Neeko  | Tristana | Milio   | Poppy   | Jax      |
 
-**`leagues`**. The `leagues` DataFrame shows that the PCS has some of the highest average action, with its highest `ckpm`, `cdpm`, and `ckpm_cdpm` values. Meanwhile, the LCK has some of the lowest action with the lowest `ckpm`, `cdpm`, and `ckpm_cdpm`.
+|   result |   firstblood |   golddiffat20 |   xpdiffat20 |   firstdragon |   firstherald |   void_grubs |   firstbaron |   firsttower |   firstmidtower |
+|---------:|-------------:|---------------:|-------------:|--------------:|--------------:|-------------:|-------------:|-------------:|----------------:|
+|        0 |            1 |           2416 |         -152 |             0 |             0 |            6 |            0 |            1 |               1 |
+|        0 |            0 |           -786 |         -444 |             1 |             0 |            5 |            0 |            1 |               0 |
+|        0 |            0 |            179 |          667 |             1 |             0 |            3 |            1 |            1 |               1 |
+|        0 |            0 |            698 |         1840 |             0 |             0 |            6 |            0 |            1 |               1 |
+|        1 |            1 |           9757 |         5118 |             1 |             1 |            3 |            1 |            1 |               1 |
+
+**`leagues`**. 
+The `leagues` DataFrame shows that the PCS has some of the highest average action, with its highest `ckpm`, `cdpm`, and `ckpm_cdpm` values. Meanwhile, the LCK has some of the lowest action with the lowest `ckpm`, `cdpm`, and `ckpm_cdpm`.
 
 | league   |     dpm |   team kpm |     ckpm |   damagetakenperminute |    cdpm |   gamelength |   ckpm_cdpm |
 |:---------|--------:|-----------:|---------:|-----------------------:|--------:|-------------:|------------:|
@@ -156,10 +165,61 @@ Furthermore, some columns such as `firstdragon` (all the dragon stats), `firsthe
 
 For a column like `firstblood` it can be considered MAR with its dependency on the `league` column. The missingness of the `firstblood` column is dependent on `league`. For evidence, here are a few visualizations.
 
-| firstblood_missing   |          AL |         AmCh |       CBLOL |      CBLOLA |          CDF |           CT |        DCup |         EBL |        EBLPA |          EM |         EPL |       ESLOL |          EWC |         GLL |        GLLPA |          HC |          HM |           HW |          IC |        IGNIS |    KeSPA Cup |         LAS |         LCK |        LCKC |         LCO |         LCS |       LDL |         LEC |         LFL |        LFL2 |         LIT |         LJL |         LLA |      LPL |       LPLOL |        LRN |         LRS |      LVP SL |        MSI |        NACL |        NEXO |         NLC |   NLC Aurora Open |         PCL |         PCS |        PRM |        PRMP |         TCL |       TSC |          UL |          USP |         VCS |       WLDs |
-|:---------------------|------------:|-------------:|------------:|------------:|-------------:|-------------:|------------:|------------:|-------------:|------------:|------------:|------------:|-------------:|------------:|-------------:|------------:|------------:|-------------:|------------:|-------------:|-------------:|------------:|------------:|------------:|------------:|------------:|----------:|------------:|------------:|------------:|------------:|------------:|------------:|---------:|------------:|-----------:|------------:|------------:|-----------:|------------:|------------:|------------:|------------------:|------------:|------------:|-----------:|------------:|------------:|----------:|------------:|-------------:|------------:|-----------:|
-| False                |   0.0168052 |   0.00386961 |   0.0290774 |   0.0305147 |   0.00762866 |   0.00431185 | 0.000331681 |   0.0156996 |   0.00276401 |   0.0441136 |   0.0166946 |   0.0321731 |   0.00210065 |   0.0169157 |   0.00420129 |   0.0127144 |   0.0171369 |   0.00928707 |   0.0075181 |   0.00608082 |   0.00541746 |   0.0319519 |   0.0532901 |   0.0564963 |   0.0170263 |   0.0212276 | 0.0104111 |   0.0325047 |   0.0262028 |   0.0193481 |   0.0164735 |   0.0163629 |   0.0235494 | 0.013212 |   0.0170263 |   0.010061 |   0.0112772 |   0.0267556 | 0.00143728 |   0.0539535 |   0.0176897 |   0.0229966 |        0.00851315 |   0.0377011 |   0.0328364 |   0.026645 |   0.0148151 |   0.0200114 |   0.01183 |   0.0175791 |   0.00420129 |   0.0278612 | 0.0133962  |
-| True                 | nan         | nan          | nan         | nan         | nan          | nan          | 0.0129403   | nan         | nan          | nan         | nan         | nan         | nan          | nan         | nan          | nan         | nan         | nan          | nan         | nan          | nan          | nan         | nan         | nan         | nan         | nan         | 0.406183  | nan         | nan         | nan         | nan         | nan         | nan         | 0.515457 | nan         | nan        | nan         | nan         | 0.0560748  | nan         | nan         | nan         |      nan          | nan         | nan         | nan        | nan         | nan         | nan       | nan         | nan          | nan         | 0.00934579 |
+| league          |       False |         True |
+|:----------------|------------:|-------------:|
+| AL              | 0.0168052   | nan          |
+| AmCh            | 0.00386961  | nan          |
+| CBLOL           | 0.0290774   | nan          |
+| CBLOLA          | 0.0305147   | nan          |
+| CDF             | 0.00762866  | nan          |
+| CT              | 0.00431185  | nan          |
+| DCup            | 0.000331681 |   0.0129403  |
+| EBL             | 0.0156996   | nan          |
+| EBLPA           | 0.00276401  | nan          |
+| EM              | 0.0441136   | nan          |
+| EPL             | 0.0166946   | nan          |
+| ESLOL           | 0.0321731   | nan          |
+| EWC             | 0.00210065  | nan          |
+| GLL             | 0.0169157   | nan          |
+| GLLPA           | 0.00420129  | nan          |
+| HC              | 0.0127144   | nan          |
+| HM              | 0.0171369   | nan          |
+| HW              | 0.00928707  | nan          |
+| IC              | 0.0075181   | nan          |
+| IGNIS           | 0.00608082  | nan          |
+| KeSPA Cup       | 0.00541746  | nan          |
+| LAS             | 0.0319519   | nan          |
+| LCK             | 0.0532901   | nan          |
+| LCKC            | 0.0564963   | nan          |
+| LCO             | 0.0170263   | nan          |
+| LCS             | 0.0212276   | nan          |
+| LDL             | 0.0104111   |   0.406183   |
+| LEC             | 0.0325047   | nan          |
+| LFL             | 0.0262028   | nan          |
+| LFL2            | 0.0193481   | nan          |
+| LIT             | 0.0164735   | nan          |
+| LJL             | 0.0163629   | nan          |
+| LLA             | 0.0235494   | nan          |
+| LPL             | 0.013212    |   0.515457   |
+| LPLOL           | 0.0170263   | nan          |
+| LRN             | 0.010061    | nan          |
+| LRS             | 0.0112772   | nan          |
+| LVP SL          | 0.0267556   | nan          |
+| MSI             | 0.00143728  |   0.0560748  |
+| NACL            | 0.0539535   | nan          |
+| NEXO            | 0.0176897   | nan          |
+| NLC             | 0.0229966   | nan          |
+| NLC Aurora Open | 0.00851315  | nan          |
+| PCL             | 0.0377011   | nan          |
+| PCS             | 0.0328364   | nan          |
+| PRM             | 0.026645    | nan          |
+| PRMP            | 0.0148151   | nan          |
+| TCL             | 0.0200114   | nan          |
+| TSC             | 0.01183     | nan          |
+| UL              | 0.0175791   | nan          |
+| USP             | 0.00420129  | nan          |
+| VCS             | 0.0278612   | nan          |
+| WLDs            | 0.0133962   |   0.00934579 |
 
 If you scroll through, you notice that only the `league` DCup, LDL, LPL, MSI, and WLDs have missing values for `firstblood`, whereas no other region has that missingness. This isn't random but is just the way data was collected from that league. 
 
