@@ -53,13 +53,17 @@ Both the DataFrame `t1_regions` containing the information for every match in a 
 
 Here are the first 5 rows of the `t1_regions` DataFrame and the `leagues` DataFrame.
 
-| datacompleteness   | league   | side   | position   | ban1   | ban2     | ban3    | ban4    | ban5     |   gamelength |   result |   firstblood |   ckpm |   firstdragon |   firstherald |   void_grubs |   firstbaron |   firsttower |   firstmidtower |     dpm |   golddiffat20 |   xpdiffat20 |
-|:-------------------|:---------|:-------|:-----------|:-------|:---------|:--------|:--------|:---------|-------------:|---------:|-------------:|-------:|--------------:|--------------:|-------------:|-------------:|-------------:|----------------:|--------:|---------------:|-------------:|
-| complete           | LEC      | Blue   | team       | Draven | Bel'Veth | LeBlanc | Jax     | Poppy    |         1749 |        0 |            1 | 0.8233 |             0 |             0 |            6 |            0 |            1 |               1 | 1206.55 |           2416 |         -152 |
-| complete           | LEC      | Blue   | team       | Jax    | Nocturne | Kalista | Jayce   | Renekton |         2080 |        0 |            0 | 0.5769 |             1 |             0 |            5 |            0 |            1 |               0 | 1694.16 |           -786 |         -444 |
-| complete           | LEC      | Blue   | team       | Varus  | Poppy    | Ashe    | Vi      | Aatrox   |         2370 |        0 |            0 | 0.7342 |             1 |             0 |            3 |            1 |            1 |               1 | 2719.32 |            179 |          667 |
-| complete           | LEC      | Blue   | team       | Ashe   | Lucian   | Poppy   | K'Sante | Renekton |         1964 |        0 |            0 | 1.2831 |             0 |             0 |            6 |            0 |            1 |               1 | 2964.32 |            698 |         1840 |
-| complete           | LEC      | Blue   | team       | Neeko  | Tristana | Milio   | Poppy   | Jax      |         1657 |        1 |            1 | 0.6518 |             1 |             1 |            3 |            1 |            1 |               1 | 2070.63 |           9757 |         5118 |
+**`t1_regions`**
+
+| datacompleteness   | league   | side   | position   |   ckpm |    cdpm |   ckpm_cdpm |   gamelength | ban1   | ban2     | ban3    | ban4    | ban5     |   result |   firstblood |   golddiffat20 |   xpdiffat20 |   firstdragon |   firstherald |   void_grubs |   firstbaron |   firsttower |   firstmidtower |
+|:-------------------|:---------|:-------|:-----------|-------:|--------:|------------:|-------------:|:-------|:---------|:--------|:--------|:---------|---------:|-------------:|---------------:|-------------:|--------------:|--------------:|-------------:|-------------:|-------------:|----------------:|
+| complete           | LEC      | Blue   | team       | 0.8233 | 3483.6  |     2868.05 |         1749 | Draven | Bel'Veth | LeBlanc | Jax     | Poppy    |        0 |            1 |           2416 |         -152 |             0 |             0 |            6 |            0 |            1 |               1 |
+| complete           | LEC      | Blue   | team       | 0.5769 | 3663.87 |     2113.68 |         2080 | Jax    | Nocturne | Kalista | Jayce   | Renekton |        0 |            0 |           -786 |         -444 |             1 |             0 |            5 |            0 |            1 |               0 |
+| complete           | LEC      | Blue   | team       | 0.7342 | 5096.3  |     3741.71 |         2370 | Varus  | Poppy    | Ashe    | Vi      | Aatrox   |        0 |            0 |            179 |          667 |             1 |             0 |            3 |            1 |            1 |               1 |
+| complete           | LEC      | Blue   | team       | 1.2831 | 5616.11 |     7206.03 |         1964 | Ashe   | Lucian   | Poppy   | K'Sante | Renekton |        0 |            0 |            698 |         1840 |             0 |             0 |            6 |            0 |            1 |               1 |
+| complete           | LEC      | Blue   | team       | 0.6518 | 3096.39 |     2018.23 |         1657 | Neeko  | Tristana | Milio   | Poppy   | Jax      |        1 |            1 |           9757 |         5118 |             1 |             1 |            3 |            1 |            1 |               1 |
+
+**`leagues`**
 
 |     dpm |   team kpm |     ckpm |   damagetakenperminute |    cdpm |   gamelength |   ckpm_cdpm |
 |--------:|-----------:|---------:|-----------------------:|--------:|-------------:|------------:|
@@ -74,8 +78,30 @@ Here are the first 5 rows of the `t1_regions` DataFrame and the `leagues` DataFr
 
 Here is a distribution of the Combined Kills Per Minute for Red and Blue Side teams in T1 League Matches. Here we see that the distribution is shaped similarly to a normal curve with a few values skewed right.
 
+<iframe
+  src="assets/ckpm_hist.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
 Here is a distribution of the Combined Damage Per Minute for Red and Blue Side in T1 League Matches. Here we see the distribution is also shaped similarly to a normal curve.
+
+<iframe
+  src="assets/cdpm_hist.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 ### Bivariate Analysis
 
-S
+Since combined kills per minute (ckpm) and combined damage per minute (cdpm) in a match are both "action" variables, we want to see whether there is a discernible relationship between these two variables.
+
+<iframe
+  src="assets/ckpm_cdpm_scatter.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
