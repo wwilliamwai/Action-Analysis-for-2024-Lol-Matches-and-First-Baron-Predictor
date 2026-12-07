@@ -240,6 +240,7 @@ Since the Baron spawns at 20:00 minutes of the game, we can look at certain stat
 A few variables that would be useful to look at BEFORE the baron nashor spawns are: `golddiffat20`, `xpdiffat20`, `void_grubs`, `firstherald`, `firstdragon`, `firsttower`, and `firstmidtower`. These are all objectives that spawn before the 20 minute mark of the game. In this case, I'm assuming `firsttower` and `firstmidtower` would be taken before the 20 minute mark, so they are useful variables to look at. Our responsive variable is `firstbaron`.
 
 (The first 5 rows of the columns we're using)
+
 |   golddiffat20 |   xpdiffat20 |   void_grubs |   firstherald |   firstdragon |   firsttower |   firstmidtower |   firstbaron |
 |---------------:|-------------:|-------------:|--------------:|--------------:|-------------:|----------------:|-------------:|
 |           4248 |         2138 |            0 |             1 |             1 |            1 |               1 |            1 |
