@@ -152,7 +152,7 @@ Furthermore, some columns such as `firstdragon` (all the dragon stats), `firsthe
 
 ### Missingness Dependency
 
-#### Missing Dependency on the League Column
+#### **Missing Dependency on the League Column**
 
 For a column like `firstblood` it can be considered MAR with its dependency on the `league` column. The missingness of the `firstblood` column is dependent on `league`. For evidence, here are a few visualizations.
 
@@ -180,7 +180,7 @@ You can also run a permutation test and see just how extreme this difference is.
 
 Here we ran a permutation test, randomly shuffling the `league` column and solving for the TVD for the distribution of leagues for missing and non missing `firstblood` values. You can see that our observed TVD for our data set was already so extreme, that it was so far to the right from anything simulated. Since we have a p-value of 0.0, since 0 of our simulated values were as extreme as our observed, we reject the null hypothesis with a significance level of 0.05 that the distribution of `league` when the `firstblood` column is missing is the same as when it is not missing.
 
-#### No Missing Dependency on the Result Column
+#### **No Missing Dependency on the Result Column**
 
 To see the difference, you can see that the `firstblood` column is **not dependent** on the `result` column.
 
@@ -206,8 +206,113 @@ We can also run a permutation test and see how it would look.
   frameborder="0"
 ></iframe>
 
-With a significance level of 0.05, we see that our observed TVD value for missing `firstblood` values is not significantly different than what is expected if the `results` column was completely shuffled as the empirical proportion of simulated TVDS as extreme as our observed TVD was 0.994 (almost every one). This shows that it is normal for results to have a 0.5 0.5 split for missing and non-missing firstblood values.
+With a significance level of 0.05, we see that our observed TVD value for missing `firstblood` values is not significantly different than what is expected if the `results` column was completely shuffled as the empirical proportion of simulated TVDS as extreme as our observed TVD (p-value) was 0.994 (almost every one). This shows that it is normal for results to have a 0.5 0.5 split for missing and non-missing firstblood values.
 
 ## Hypothesis Testing 
+
+After individually running a permutation test to see whether the PCS had the "most action" compared to any other T1 region, I found that the evidence is VERY strong that it does have the most action compared to non PCS regions. 
+
+Still, even looking into T1 regions there is a separation between "major" and "minor" regions. Judging from our bar chart for ckpm * cdpm from early, you can tell that the minor regions have a lot more action, which I can assume is because they are less disciplined have messier gameplay. However, the four major regions (at the time of 2024) were always at the bottom of the bar charts. The LCK (Korea), LPL (China), LEC (Europe), and LCS (North America) were always at the bottom. However, between those four, the LCS had the highest ckpm * cdpm. Is this difference statistically significant between the four major regions?
+
+**Null Hypothesis**: LCS games have the same distribution of action (ckpm * cdpm) as games in the other T1 major leagues. The higher average observed value for the LCS is due to random chance.
+
+**Alternative Hypothesis**: LCS games have a higher average action (ckpm * cdpm) than games in the other T1 major leagues.
+
+**Test Statistic**: mean ckpm * cdpm of LCS games − mean ckpm * cdpm of non-LCS major region games. 
+
+By running a permutation test, comparing the ckpm * cdpm for non-LCS major region games and LCS games, we can make an estimate for the amount of action in LCS games and see if the difference is significant or not.
+
+<iframe
+  src="assets/lcs_permutation.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+p = 0.0762. With a significance level of 0.05, we fail to reject the null hypothesis that the LCS has the same distribution of action compared to games for other T1 major leagues. We can not discenerably say that the LCS has more action than the other major regions: LEC, LCK, and LPL.
+
+## Framing a Prediction Problem
+
+Generally in League of Legends, when the game has a lot of action, one team is bound to have a lead. Once a team has a lead they can snowball that advantage to have more and more control over the game. This allows them to have vision control over the map, continue to get more kills, and get many objectives. One such objective is called the "Baron Nashor." Baron is a powerful objective that gives the team extra stats, and buffs their minions so that they are more easily able to push into enemy territory to win the game.
+
+Since the Baron spawns at 20:00 minutes of the game, we can look at certain statistics beforehand to predict which team is most likely to get the first baron. 
+
+A few variables that would be useful to look at BEFORE the baron nashor spawns are: `golddiffat20`, `xpdiffat20`, `void_grubs`, `firstherald`, `firstdragon`, `firsttower`, and `firstmidtower`. These are all objectives that spawn before the 20 minute mark of the game. In this case, I'm assuming `firsttower` and `firstmidtower` would be taken before the 20 minute mark, so they are useful variables to look at. Our responsive variable is `firstbaron`.
+
+(The first 5 rows of the columns we're using)
+|   golddiffat20 |   xpdiffat20 |   void_grubs |   firstherald |   firstdragon |   firsttower |   firstmidtower |   firstbaron |
+|---------------:|-------------:|-------------:|--------------:|--------------:|-------------:|----------------:|-------------:|
+|           4248 |         2138 |            0 |             1 |             1 |            1 |               1 |            1 |
+|          -4248 |        -2138 |            6 |             0 |             0 |            0 |               0 |            0 |
+|            777 |         2722 |            4 |             0 |             0 |            0 |               0 |            0 |
+|           -777 |        -2722 |            2 |             1 |             1 |            1 |               1 |            1 |
+|          -1528 |         -722 |            2 |             1 |             1 |            0 |               0 |            1 |
+
+Since we're classifying whether a team got a baron or not from their stats, this is a binary classification problem, where the answer is yes or no. I used accuracy as my scoring method as I wanted to maximize how many correct answers I got from the model. 
+
+
+## Baseline Model
+
+For my first model, I used a Random Forest Classifier. There are 3 quantitative variables, `golddiffat20`, `xpdiffat20`, and `void_grubs`. There are 4 nominal categorical variables, `firstherald`, `firstdragon`, `firsttower`, and `firstmidtower`. Since these categorical variables are already described in 0 or 1 values, we do not need to transform them. Since we're putting the quantitative variables in a Random Forest Classifier, we also do not need to scale or change them.
+
+I also split the data in a 80% 20% split for training and test data. 
+
+For the initial Random Forest Classifier with no changes to hyperparameters, it had an accuracy of about **0.708**. Currently, this model is not very good and still has a lot to improve on for its accuracy.
+
+## Final Model
+
+To improve this model even more, I did a number of changes to it.
+
+The first change was to edit the hyperparameters of our Random Forest Clasifier. To see which hyperparameters are most optimal, I ran a GridSearchCV with 5 CV's.
+
+`hyperparameters = {
+    'randomforestclassifier__n_estimators': [100, 200, 500],
+    'randomforestclassifier__max_depth': [2, 3, 4, 5, 7, 10, 13, 15, 18, None],
+    'randomforestclassifier__min_samples_split': [2, 5, 10, 20, 50, 100, 200],
+    'randomforestclassifier__criterion': ['gini', 'entropy'],
+}`
+
+After running the GridSearchCV, I found that the best hyperparameters were 
+
+`{'randomforestclassifier__criterion': 'gini',
+ 'randomforestclassifier__max_depth': 3,
+ 'randomforestclassifier__min_samples_split': 2,
+ 'randomforestclassifier__n_estimators': 100}`.
+
+After running and fitting with this new model, I found it had a test accuracy of **0.736**. This was a slight increase from our baseline model, but I still wanted it to be improved.
+
+I ran some tests with a **Logistic Regression** model instead of a Random Forest Classifier to see if the accuracy can be further improved. In this case, we now have to transform our data to make it work for the Logistic Regression model. We run a StandardScaler() transformer on the quantitative variables for `golddiffat20`, `xpdiffat20`, and `void_grubs`. I found that this new model had a score of about **0.736**. Instead of using StandardScaler() on the variables of `golddiffat20` and `xpdiffat20`, we can also try a QuantileTransformer() which would reduce the effect of outliers in those variables for our prediction model. Lastly, this had an accuracy of **0.742**.
+
+## Fairness Analysis
+
+To see if this model works fairly, I analyzed whether our model is fair with Red or Blue `side`. Due to the way the LoL map is structured, the Blue side typically has easier access to the river and the baron pit. However, the Red side has a unique advantage where their top-jungle area surrounds the baron pit, allowing Red side junglers to hop over the wall and do what's called a "smite steal". Assuming that the Red-side might secretly have an easier time getting a Baron regardless of whether they're at a disadvantage or not, I realized that the `side` may play a role in prediction. 
+
+Our evaluation metric is the False Negative stat. This statistic describes that out of all the teams that did get a first baron, how many did our model not catch?. 1 - TP / (TP + FN) .
+
+In other words, how many `firstbaron`'s did we miss that we should have predicted correctly? This will hint whether the Red side plays a substantial role in firstbaron percentages, and whether our model missed that important feature.
+
+To see if this plays a significant difference, we can run a permutation test shuffling the column for Red or Blue `side`.
+
+**Null Hypothesis**: The model's false negative value for predicting first baron is the same for red side and blue side teams. Any observed difference is due to random chance.
+
+**Alternative Hypothesis**: The model's false negative value for predicting first baron is greater for red side than it is for the blue side.
+
+**Test Statistic**: Difference in false negative for (red − blue).
+
+<iframe
+  src="assets/sides_fig.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+With a significance level of 5%, we reject the null hypothesis that our model's accuracy at predicting first Baron Nashor is the same for Red and Blue side teams. We found that 0.0 (p-value) of our simulated false negative differences had something as extreme as our observed value. The difference is not due to random chance.
+
+As explained above, the reason for this **can be** the ease of access to the baron pit over the wall, which makes it much easier for a Red side team to steal the baron. Regardless of any gold or xp advantage, this would mean the Red side has an easier chance to get the first baron. 
+
+Since we didn't include `side` as a variable in our model, we are missing this important feature, and our model was not fair considering Blue vs Red side teams.
+
+
+
 
 
