@@ -63,15 +63,19 @@ Here are the first 5 rows of the `t1_regions` DataFrame and the `leagues` DataFr
 | complete           | LEC      | Blue   | team       | 1.2831 | 5616.11 |     7206.03 |         1964 | Ashe   | Lucian   | Poppy   | K'Sante | Renekton |        0 |            0 |            698 |         1840 |             0 |             0 |            6 |            0 |            1 |               1 |
 | complete           | LEC      | Blue   | team       | 0.6518 | 3096.39 |     2018.23 |         1657 | Neeko  | Tristana | Milio   | Poppy   | Jax      |        1 |            1 |           9757 |         5118 |             1 |             1 |            3 |            1 |            1 |               1 |
 
-**`leagues`**
+**`leagues`**. The `leagues` DataFrame shows that the PCS has some of the highest average action, with its highest `ckpm`, `cdpm`, and `ckpm_cdpm` values. Meanwhile, the LCK has some of the lowest action with the lowest `ckpm`, `cdpm`, and `ckpm_cdpm`.
 
-|     dpm |   team kpm |     ckpm |   damagetakenperminute |    cdpm |   gamelength |   ckpm_cdpm |
-|--------:|-----------:|---------:|-----------------------:|--------:|-------------:|------------:|
-| 2427.41 |   0.438222 | 0.844419 |                3335.73 | 4815.88 |      1989.99 |     4209.52 |
-| 2364.63 |   0.393395 | 0.775295 |                3316.96 | 4720.44 |      1936.93 |     3768.58 |
-| 2458.59 |   0.413092 | 0.823151 |                3428.94 | 4932.79 |      1939.66 |     4184.02 |
-| 2400.86 |   0.443273 | 0.853203 |                3264.5  | 4733.74 |      1945.05 |     4177.02 |
-| 2498.43 |   0.476421 | 0.963831 |                3458.66 | 5020.91 |      1871.81 |     5004.07 |
+| league   |     dpm |   team kpm |     ckpm |   damagetakenperminute |    cdpm |   gamelength |   ckpm_cdpm |
+|:---------|--------:|-----------:|---------:|-----------------------:|--------:|-------------:|------------:|
+| CBLOL    | 2427.41 |   0.438222 | 0.844419 |                3335.73 | 4815.88 |      1989.99 |     4209.52 |
+| LCK      | 2364.63 |   0.393395 | 0.775295 |                3316.96 | 4720.44 |      1936.93 |     3768.58 |
+| LCS      | 2458.59 |   0.413092 | 0.823151 |                3428.94 | 4932.79 |      1939.66 |     4184.02 |
+| LEC      | 2400.86 |   0.443273 | 0.853203 |                3264.5  | 4733.74 |      1945.05 |     4177.02 |
+| LLA      | 2498.43 |   0.476421 | 0.963831 |                3458.66 | 5020.91 |      1871.81 |     5004.07 |
+| LPL      | 2433.08 |   0.414323 | 0.810701 |                3332.61 | 4829.49 |      1949.37 |     4044.22 |
+| PCS      | 2635.99 |   0.486638 | 0.944907 |                3575.75 | 5248.13 |      1822.98 |     5116.46 |
+| VCS      | 2550.88 |   0.467464 | 0.944074 |                3559.06 | 5119.32 |      1946.37 |     4958.32 |
+
 
 
 ### Univariate Analysis
@@ -104,4 +108,106 @@ Since combined kills per minute (ckpm) and combined damage per minute (cdpm) in 
   height="600"
   frameborder="0"
 ></iframe>
+
+From this scatter plot, you can see that `ckpm` and `cdpm` have a weak positive linear relationship. As the combined kills per minute increases, the combined damage per minute increases.  
+
+| league   |   year | split   |   playoffs |    cdpm |   ckpm |
+|:---------|-------:|:--------|-----------:|--------:|-------:|
+| PCS      |   2024 | Summer  |          1 | 9484.59 | 2.0306 |
+| VCS      |   2024 | Summer  |          0 | 8522.31 | 1.5318 |
+| CBLOL    |   2024 | Split 2 |          0 | 8441.57 | 1.3252 |
+| LEC      |   2024 | Spring  |          1 | 8179    | 1.4129 |
+| VCS      |   2024 | Summer  |          0 | 8162.58 | 1.2572 |
+
+| league   |   year | split   |   playoffs |    cdpm |   ckpm |
+|:---------|-------:|:--------|-----------:|--------:|-------:|
+| PCS      |   2024 | Spring  |          1 | 7240.41 | 2.4782 |
+| PCS      |   2024 | Summer  |          1 | 9484.59 | 2.0306 |
+| LPL      |   2024 | Summer  |          1 | 6540.97 | 1.9883 |
+| LLA      |   2024 | Opening |          0 | 6606.62 | 1.8716 |
+| LLA      |   2024 | Opening |          0 | 7229.13 | 1.8646 |
+
+If you sort by `cdpm` and `ckpm` individually you can see that the most extreme datapoints are from the PCS. 
+
+<iframe
+  src="assets/ckpm_cdpm_bar.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+This is a bar chart showing the average `ckpm_cdpm` for every T1 region, sorted in ascending order. You can see that the "minor" regions PCS, LLA, VCS and to some extent CBLOL have more action than the remaining "major" regions for LCK, LPL, LEC, and LCS.
+
+## Assessment of Missingness
+
+### NMAR Analysis
+
+In this case, the columns that are NMAR (Not Missing At Random) are the `ban1`, `ban2`, `ban3`, `ban4`, and `ban5` columns. The missingness of these columns wouldn't have trends of missingess related to other columns. The reason for missing values here would be by a player misinput or mistake, that the player themselves did not select a ban at that slot. This means that the missing value is judged by the column itself. 
+
+### Other Missing Values
+
+For rows that have a value of "partial" for its `datacompleteness`, it would have missing values for `doublekills`, `triplekills`, `firstblood`, `firstdragon`, etc. Only `leagues` like the DCup, LDL, LPL, MSI, and lastly the WLDs, have `datacompletness` rows with a value of partial. No other `leagues` have that. In that case those values are perhaps MAR (Missing At Random), dependent on which `league` the match took place in.
+
+Furthermore, some columns such as `firstdragon` (all the dragon stats), `firstherald`, `void_grubs` would also all be missing values if the `position` of the row is a lane such as: top, jng, mid, bot, sup, and not team. The reason is that those columns are team stats and would not be player specific. In that case, those columns would be missing by design dependent on the `position` value of its row.
+
+### Missingness Dependency
+
+#### Missing Dependency on the League Column
+
+For a column like `firstblood` it can be considered MAR with its dependency on the `league` column. The missingness of the `firstblood` column is dependent on `league`. For evidence, here are a few visualizations.
+
+| firstblood_missing   |          AL |         AmCh |       CBLOL |      CBLOLA |          CDF |           CT |        DCup |         EBL |        EBLPA |          EM |         EPL |       ESLOL |          EWC |         GLL |        GLLPA |          HC |          HM |           HW |          IC |        IGNIS |    KeSPA Cup |         LAS |         LCK |        LCKC |         LCO |         LCS |       LDL |         LEC |         LFL |        LFL2 |         LIT |         LJL |         LLA |      LPL |       LPLOL |        LRN |         LRS |      LVP SL |        MSI |        NACL |        NEXO |         NLC |   NLC Aurora Open |         PCL |         PCS |        PRM |        PRMP |         TCL |       TSC |          UL |          USP |         VCS |       WLDs |
+|:---------------------|------------:|-------------:|------------:|------------:|-------------:|-------------:|------------:|------------:|-------------:|------------:|------------:|------------:|-------------:|------------:|-------------:|------------:|------------:|-------------:|------------:|-------------:|-------------:|------------:|------------:|------------:|------------:|------------:|----------:|------------:|------------:|------------:|------------:|------------:|------------:|---------:|------------:|-----------:|------------:|------------:|-----------:|------------:|------------:|------------:|------------------:|------------:|------------:|-----------:|------------:|------------:|----------:|------------:|-------------:|------------:|-----------:|
+| False                |   0.0168052 |   0.00386961 |   0.0290774 |   0.0305147 |   0.00762866 |   0.00431185 | 0.000331681 |   0.0156996 |   0.00276401 |   0.0441136 |   0.0166946 |   0.0321731 |   0.00210065 |   0.0169157 |   0.00420129 |   0.0127144 |   0.0171369 |   0.00928707 |   0.0075181 |   0.00608082 |   0.00541746 |   0.0319519 |   0.0532901 |   0.0564963 |   0.0170263 |   0.0212276 | 0.0104111 |   0.0325047 |   0.0262028 |   0.0193481 |   0.0164735 |   0.0163629 |   0.0235494 | 0.013212 |   0.0170263 |   0.010061 |   0.0112772 |   0.0267556 | 0.00143728 |   0.0539535 |   0.0176897 |   0.0229966 |        0.00851315 |   0.0377011 |   0.0328364 |   0.026645 |   0.0148151 |   0.0200114 |   0.01183 |   0.0175791 |   0.00420129 |   0.0278612 | 0.0133962  |
+| True                 | nan         | nan          | nan         | nan         | nan          | nan          | 0.0129403   | nan         | nan          | nan         | nan         | nan         | nan          | nan         | nan          | nan         | nan         | nan          | nan         | nan          | nan          | nan         | nan         | nan         | nan         | nan         | 0.406183  | nan         | nan         | nan         | nan         | nan         | nan         | 0.515457 | nan         | nan        | nan         | nan         | 0.0560748  | nan         | nan         | nan         |      nan          | nan         | nan         | nan        | nan         | nan         | nan       | nan         | nan          | nan         | 0.00934579 |
+
+If you scroll through, you notice that only the `league` DCup, LDL, LPL, MSI, and WLDs have missing values for `firstblood`, whereas no other region has that missingness. This isn't random but is just the way data was collected from that league. 
+
+You can also run a permutation test and see just how extreme this difference is. Say we have a
+
+**Null Hypothesis**: The distribution of `league` when the `firstblood` column is missing is the same as the distribution of `league` when the `firstblood` column is not missing.
+
+**Alternative Hypothesis**: The distribution of `league` when the `firstblood` column is missing is not the same as the distribution of `league` when the `firstblood` column is not missing.
+
+**Test Statistic**: TVD of proportion of missing and non missing `firstblood` values for each `league`
+
+<iframe
+  src="assets/tvd_league_fb.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+Here we ran a permutation test, randomly shuffling the `league` column and solving for the TVD for the distribution of leagues for missing and non missing `firstblood` values. You can see that our observed TVD for our data set was already so extreme, that it was so far to the right from anything simulated. Since we have a p-value of 0.0, since 0 of our simulated values were as extreme as our observed, we reject the null hypothesis with a significance level of 0.05 that the distribution of `league` when the `firstblood` column is missing is the same as when it is not missing.
+
+#### No Missing Dependency on the Result Column
+
+To see the difference, you can see that the `firstblood` column is **not dependent** on the `result` column.
+
+| firstblood_missing   |        0 |        1 |
+|:---------------------|---------:|---------:|
+| False                | 0.500055 | 0.499945 |
+| True                 | 0.5      | 0.5      |
+
+For the distribution of missingness of `firstblood` for wins (1) and losses (0), you see that it's exactly 0.5 for both wins and losses. This shows that the `result` column doesn't have an effect on the missingness of `firstblood`
+
+We can also run a permutation test and see how it would look.
+
+**Null Hypothesis**: The distribution of `result` when the `firstblood` column is missing is the same as the distribution of `result` when the `firstblood` column is not missing.
+
+**Alternative Hypothesis**: The distribution of `result` when the `firstblood` column is missing is not the same as the distribution of `result` when the `firstblood` column is not missing.
+
+**Test Statistic**: TVD of proportion of missing and non missing `firstblood` values for each win or loss (result)
+
+<iframe
+  src="assets/tvd_result_fb.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+With a significance level of 0.05, we see that our observed TVD value for missing `firstblood` values is not significantly different than what is expected if the `results` column was completely shuffled as the empirical proportion of simulated TVDS as extreme as our observed TVD was 0.994 (almost every one). This shows that it is normal for results to have a 0.5 0.5 split for missing and non-missing firstblood values.
+
+## Hypothesis Testing 
+
 
